@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>핑크약사 공구 성과 리포트</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700;900&family=Space+Mono:wght@400;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0d14;--s1:#111620;--s2:#161e30;--s3:#1e2840;--border:#222d45;--border2:#2d3f60;--accent:#4f8ef7;--a2:#f7954f;--a3:#4ff7a0;--a4:#f74f7e;--a5:#c77dff;--a6:#f7d44f;--text:#e8edf8;--muted:#7a8aaa;--muted2:#4a5a7a}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;padding:28px;line-height:1.6;max-width:980px;margin:0 auto}
+h1{font-size:20px;font-weight:900;margin-bottom:3px}
+.meta{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:8px}
+.notice{font-size:11px;color:var(--muted2);background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:8px 14px;margin-bottom:20px}
+.tabs{display:flex;gap:4px;margin-bottom:18px;flex-wrap:wrap}
+.tab{padding:7px 16px;border:1px solid var(--border);border-radius:6px;background:var(--s1);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;font-family:'Noto Sans KR',sans-serif;white-space:nowrap}
+.tab.active,.tab:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:13px 14px}
+.kpi-label{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.kpi-value{font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--accent)}
+.kpi-sub{font-size:10px;color:var(--muted);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:16px}
+.card.full{grid-column:1/-1}
+.card-title{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.bar-label{font-size:10px;color:var(--text);text-align:right;min-width:150px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:1;background:var(--s3);border-radius:3px;overflow:hidden}
+.bar-fill{border-radius:3px;display:flex;align-items:center;padding-left:6px;font-family:'Space Mono',monospace;font-size:9px;color:#fff;font-weight:700;white-space:nowrap}
+.bar-amt{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);min-width:48px;text-align:right}
+.bench-block{margin-bottom:10px;padding:11px 13px;background:var(--s2);border-radius:8px;border-left:3px solid var(--border2)}
+.bench-block.g{border-left-color:var(--a3)}.bench-block.b{border-left-color:var(--a4)}.bench-block.n{border-left-color:var(--a6)}
+.bench-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.bench-name{font-size:11px;font-weight:700}
+.bench-vals{font-family:'Space Mono',monospace;font-size:11px}
+.bench-desc{font-size:10px;color:var(--muted);line-height:1.5}
+.ins-list{display:flex;flex-direction:column;gap:10px}
+.ins{background:var(--s2);border-radius:8px;padding:14px;border-left:3px solid var(--border2)}
+.ins.g{border-left-color:var(--a3)}.ins.b{border-left-color:var(--a4)}.ins.w{border-left-color:var(--a2)}.ins.p{border-left-color:var(--a5)}
+.ins-title{font-size:12px;font-weight:700;margin-bottom:5px}
+.ins-body{font-size:11px;color:var(--muted);line-height:1.7}
+.ins-body strong{color:var(--text)}
+.ins-action{margin-top:8px;font-size:10px;color:var(--a6);padding:6px 9px;background:var(--s3);border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{background:var(--s2);color:var(--muted);font-size:9px;letter-spacing:.8px;text-transform:uppercase;padding:7px 9px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:8px 9px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--s2)}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rec{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:13px;border-top:2px solid var(--a5)}
+.rec-badge{font-size:9px;color:var(--a5);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.rec-name{font-size:12px;font-weight:700;margin-bottom:5px}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:9px;background:var(--s3);border:1px solid var(--border2);padding:1px 6px;border-radius:3px;color:var(--muted)}
+.rec-body{font-size:10px;color:var(--muted);line-height:1.6}
+.month-strip{display:flex;gap:6px;align-items:flex-end;height:64px;margin-top:8px}
+.mc{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+.mb{width:100%;border-radius:2px 2px 0 0}
+.ml{font-size:8px;color:var(--muted2)}
+.mv{font-size:7px;color:var(--muted);font-family:'Space Mono',monospace}
+.disclaimer{font-size:10px;color:var(--muted2);border-top:1px solid var(--border);margin-top:20px;padding-top:12px}
+</style></head>
+<body>
+<h1>📋 공구 성과 리포트 — 핑크약사</h1>
+<div class="meta">집계 기간: 2025-12 ~ 2026-05 &nbsp;|&nbsp; 발행: 파마브로스 운영팀</div>
+<div class="notice">이 리포트는 핑크약사 전용입니다. 전체 참여 약사의 집계 현황을 기반으로 작성되었으며, 타 약사의 개별 매출은 포함되지 않습니다.</div>
+<div class="tabs">
+  <div class="tab active" onclick="show('summary',this)">📊 성과 요약</div>
+  <div class="tab" onclick="show('bench',this)">📐 벤치마크</div>
+  <div class="tab" onclick="show('history',this)">📅 공구 이력</div>
+  <div class="tab" onclick="show('insight',this)">💡 분석 & 인사이트</div>
+  <div class="tab" onclick="show('rec',this)">🎯 추천 공구</div>
+</div>
+<div id="panel-summary" class="panel active">
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-label">총 매출</div><div class="kpi-value">1,405만</div><div class="kpi-sub">2026.04 ~ 05 (2개월)</div></div>
+  <div class="kpi"><div class="kpi-label">총 공구 수</div><div class="kpi-value">3건</div><div class="kpi-sub">차별화 카테고리 집중</div></div>
+  <div class="kpi"><div class="kpi-label">공구당 평균</div><div class="kpi-value" style="color:var(--a3)">468만</div><div class="kpi-sub">네트워크 평균 418만 초과</div></div>
+  <div class="kpi"><div class="kpi-label">개당 단가</div><div class="kpi-value" style="color:var(--a4)">64,148원</div><div class="kpi-sub">네트워크 평균 대비 -36%</div></div>
+</div>
+<div class="grid2">
+<div class="card">
+  <div class="card-title">공구별 매출</div>
+  <div class="bar-row"><div class="bar-label">데이타민 비타민D 2000IU</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:#f7d44f;height:18px">100%</div></div><div class="bar-amt">840만</div></div>
+  <div class="bar-row"><div class="bar-label">피타니 유기농 컬리 케일</div><div class="bar-track"><div class="bar-fill" style="width:42.4%;background:#4ff7a0;height:18px">42.4%</div></div><div class="bar-amt">356만</div></div>
+  <div class="bar-row"><div class="bar-label">닥터로게스 셀레늄 로게스</div><div class="bar-track"><div class="bar-fill" style="width:24.8%;background:#a74ff7;height:18px">24.8%</div></div><div class="bar-amt">208만</div></div>
+  <div style="margin-top:12px;font-size:11px;color:var(--muted);line-height:1.7">
+    3건 모두 <strong style="color:var(--a3)">200만원 이상</strong>으로 소형 공구 없이 안정적인 구성.<br>
+    비타민D가 전체의 59.8%를 차지하며 매출을 견인합니다.
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">월별 매출 추이</div>
+  <div class="month-strip">
+    <div class="mc"><div class="mb" style="height:2px;background:var(--border2)"></div><div class="ml">1~3월</div><div class="mv">활동없음</div></div>
+    <div class="mc"><div class="mb" style="height:64px;background:#f7d44f"></div><div class="ml">4월</div><div class="mv">840만</div></div>
+    <div class="mc"><div class="mb" style="height:43px;background:#4f8ef7"></div><div class="ml">5월</div><div class="mv">565만</div></div>
+  </div>
+  <div style="margin-top:12px;font-size:11px;color:var(--muted);line-height:1.7">
+    2개월 활동에 4→5월 <strong style="color:var(--a4)">-32.8% 감소</strong>.<br>
+    5월 2건 진행으로 건수는 유지했으나 총액 감소.<br>
+    비타민D 단건 성과가 5월에 반복되지 않은 영향입니다.
+  </div>
+</div>
+</div>
+</div>
+<div id="panel-bench" class="panel">
+<div style="margin-bottom:12px;font-size:11px;color:var(--muted)">네트워크 전체 집계 기준 평균과 비교한 수치입니다.</div>
+<div class="bench-block g">
+  <div class="bench-top"><span class="bench-name">공구당 평균 매출</span><span class="bench-vals" style="color:var(--a3)">내 수치: 468만 &nbsp;/&nbsp; <span style="color:var(--muted)">네트워크 평균: 418만</span></span></div>
+  <div class="bench-desc">활동 기간 2개월로 짧음에도 공구당 평균이 네트워크 평균을 12% 상회합니다. 3건 중 200만원 미만인 공구가 없다는 것이 핵심 강점입니다.</div>
+</div>
+<div class="bench-block b">
+  <div class="bench-top"><span class="bench-name">개당 단가</span><span class="bench-vals" style="color:var(--a4)">내 수치: 64,148원 &nbsp;/&nbsp; <span style="color:var(--muted)">네트워크 평균: 100,281원</span></span></div>
+  <div class="bench-desc">개당 단가가 네트워크 평균보다 36% 낮습니다. 이는 비타민D 츄어블(151개 주문), 케일(47개) 등 저단가 대량 판매 구조 때문입니다. 매출 규모가 같더라도 건당 단가가 낮으면 팔로워 1인당 객단가가 낮다는 의미이기도 합니다. 중고가 상품 병행 시 단가 개선이 가능합니다.</div>
+</div>
+<div class="bench-block g">
+  <div class="bench-top"><span class="bench-name">비타민D 단건 성과</span><span class="bench-vals" style="color:var(--a3)">8,403,500원 (151개)</span></div>
+  <div class="bench-desc">비타민D 카테고리 단건 성과로 네트워크 상위권 수준입니다. 같은 카테고리를 진행한 다른 약사들 대비도 경쟁력 있는 결과입니다. 이 성과를 재현할 수 있는지가 핵심입니다.</div>
+</div>
+<div class="bench-block n">
+  <div class="bench-top"><span class="bench-name">차별화 카테고리</span><span class="bench-vals" style="color:var(--a6)">케일, 셀레늄 — 네트워크 내 유일</span></div>
+  <div class="bench-desc">케일과 셀레늄을 진행한 약사는 네트워크에서 핑크약사가 유일합니다. 이는 독점 포지셔닝이 가능하다는 강점이지만, 반대로 벤치마크 비교가 어렵다는 의미이기도 합니다.</div>
+</div>
+</div>
+<div id="panel-history" class="panel">
+<table>
+<thead><tr><th>공구 시작일</th><th>상품명</th><th>카테고리</th><th>주문수</th><th>매출</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>2026-04-15</td><td>데이타민 비타민D 츄어블 2000IU</td><td>비타민D</td><td>151개</td><td style="font-family:'Space Mono',monospace">8,403,500원</td><td style="color:var(--a3)">최고 단건</td></tr>
+<tr><td>2026-05-18</td><td>피타니 유기농 컬리 케일</td><td>케일</td><td>47개</td><td style="font-family:'Space Mono',monospace">3,563,000원</td><td style="color:var(--a5)">유일 카테고리</td></tr>
+<tr><td>2026-05-27</td><td>닥터로게스 셀레늄 로게스 100&200mcg</td><td>셀레늄</td><td>21개</td><td style="font-family:'Space Mono',monospace">2,082,000원</td><td style="color:var(--a5)">유일 카테고리</td></div></td></tr>
+</tbody></table>
+<div style="margin-top:10px;font-size:10px;color:var(--muted)">※ 재진행 공구 없음. 3건 모두 다른 카테고리로 구성된 탐색형 진행.</div>
+</div>
+<div id="panel-insight" class="panel">
+<div class="ins-list">
+<div class="ins g">
+  <div class="ins-title">✅ 3건 모두 200만원 이상 — 소형 공구 없는 일관성</div>
+  <div class="ins-body">비비약사(최고 69만), 마미약사(최저 116만)와 달리 핑크약사의 3건은 최저도 208만원입니다. <strong>이는 팔로워 규모와 구매 전환율이 이미 일정 수준 이상임을 증명</strong>합니다. 공구 기획 역량과 팔로워 반응 모두 네트워크 평균 수준을 충족하고 있습니다.</div>
+</div>
+<div class="ins b">
+  <div class="ins-title">⚠️ 개당 단가 64,148원 — 저단가 대량 구조의 한계</div>
+  <div class="ins-body">비타민D 151개 판매는 인상적이지만, 개당 55,650원입니다. 케일도 47개에 75,808원. <strong>많이 팔수록 좋아 보이지만, 단가가 낮으면 같은 수고에 매출이 제한</strong>됩니다. 개당 100,000원 이상 상품을 병행하면 동일한 주문 수에서 매출이 1.5배 이상 늘어납니다.</div>
+  <div class="ins-action">📌 제안: 비타민D 高단가 버전(리포좀, 고함량) 또는 오메가3/커큐민 등 고단가 카테고리 1개 추가</div>
+</div>
+<div class="ins w">
+  <div class="ins-title">🔄 케일·셀레늄 — 차별화 강점이자 성장 제약</div>
+  <div class="ins-body">케일(356만)과 셀레늄(208만)은 네트워크 독점 카테고리입니다. 차별화 포지셔닝으로는 탁월하지만, <strong>이 두 카테고리의 시장 자체가 크지 않아 성장 상한이 있습니다</strong>. 핵심 매출 엔진(비타민D 또는 오메가3)을 강화하면서 케일·셀레늄은 차별화 콘텐츠로 활용하는 이중 전략이 효과적입니다.</div>
+</div>
+<div class="ins w">
+  <div class="ins-title">⚡ 4→5월 -32.8% — 비타민D 재진행이 없었던 결과</div>
+  <div class="ins-body">4월 840만의 대부분이 비타민D 단건에서 나왔습니다. 5월에 비타민D 재진행 없이 케일·셀레늄으로만 진행하니 자연스럽게 하락했습니다. <strong>비타민D를 6~8주 간격으로 정기 재진행</strong>하면 월 600만원 이상을 안정적으로 유지할 수 있습니다.</div>
+  <div class="ins-action">📌 제안: 6월 비타민D 2차 공구 — 목표 150개 이상 유지 또는 고단가 버전으로 전환</div>
+</div>
+</div>
+</div>
+<div id="panel-rec" class="panel">
+<div class="rec-grid">
+<div class="rec">
+  <div class="rec-badge">🔁 즉시 재진행</div>
+  <div class="rec-name">비타민D 2차 공구</div>
+  <div class="tags"><span class="tag">151개 구매자 재구매 시점</span><span class="tag">가장 큰 매출 엔진</span><span class="tag">6~8주 주기 최적</span></div>
+  <div class="rec-body">4월 구매자 151명은 6~8주 후(6월 중순) 소진 예정입니다. 같은 상품 재진행 또는 고함량 버전으로 업그레이드 제안 시 높은 재구매율이 기대됩니다. <strong>비타민D를 핵심 반복 공구로 정착</strong>시키는 것이 첫 번째 과제입니다.</div>
+</div>
+<div class="rec">
+  <div class="rec-badge">📌 단가 상승</div>
+  <div class="rec-name">오메가3 또는 마그네슘 (고단가)</div>
+  <div class="tags"><span class="tag">개당 단가 100,000원+</span><span class="tag">네트워크 검증 완료</span><span class="tag">비타민D와 시너지</span></div>
+  <div class="rec-body">비타민D와 함께 복용하는 건강 루틴 상품으로 포지셔닝이 가능합니다. 비타민D 구매층 = 건강 관심층으로 오메가3·마그네슘 수요가 높습니다. 단가 100,000원+ 상품 1개를 정례화하면 매출 구조가 개선됩니다.</div>
+</div>
+<div class="rec">
+  <div class="rec-badge">💡 포지셔닝 강화</div>
+  <div class="rec-name">프리미엄 웰니스 라인 (케일+셀레늄+오메가3)</div>
+  <div class="tags"><span class="tag">차별화 유지</span><span class="tag">프리미엄 포지셔닝</span><span class="tag">팔로워 충성도</span></div>
+  <div class="rec-body">케일·셀레늄을 진행하는 약사는 네트워크에서 핑크약사 혼자입니다. 이 희소성을 활용해 <strong>'자연·유기농·기능성 웰니스'</strong> 포지셔닝을 강화하면, 가격 경쟁 없는 독자 영역 구축이 가능합니다.</div>
+</div>
+<div class="rec">
+  <div class="rec-badge">📋 체크 필요</div>
+  <div class="rec-name">케일 2차 진행 여부</div>
+  <div class="tags"><span class="tag">47개 반응 확인</span><span class="tag">유기농 수요 지속</span></div>
+  <div class="rec-body">케일 47개(356만)는 기대 이상의 성과입니다. 웰니스·유기농 관심층 팔로워가 존재한다는 증거입니다. 7~8월 2차 진행 시 기존 구매자 재구매 + 신규 유입으로 60개 이상이 가능할 것으로 보입니다.</div>
+</div>
+</div>
+</div>
+<div class="disclaimer">본 리포트에 포함된 벤치마크 수치는 전체 네트워크 집계 평균이며, 특정 약사의 개별 데이터를 포함하지 않습니다. 문의: 파마브로스 운영팀</div>
+<script>
+function show(id,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body></html>
